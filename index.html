@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCV - THE UCV TECH</title>
+    <!-- Importación de Fuentes desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sansita:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET & ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0D1117;
+            color: #C9D1D9;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        /* HEADER / NAVEGACIÓN GLOBAL STICKY */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: #0B0E14;
+            border-bottom: 1px solid #1F242C;
+            z-index: 1000;
+            padding: 15px 5%;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 30px;
+            height: 35px;
+            background-color: #0056FF; /* Azul Eléctrico */
+            clip-path: polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%);
+        }
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #FFFFFF;
+        }
+        .logo-text p {
+            font-size: 10px;
+            color: #8B949E;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        nav ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: #0056FF;
+        }
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0056FF;
+        }
+        
+        /* SISTEMA DE PESTAÑAS (CONTROL DE VISIBILIDAD) */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(13, 17, 23, 0.75), rgba(13, 17, 23, 0.95)),
+                        url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            padding: 100px 5% 80px 5%;
+            text-align: center;
+            border-bottom: 1px solid #1F242C;
+        }
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            color: #FFFFFF;
+        }
+        .hero h2 span.highlight {
+            color: #FF007F; /* Rosa Neón */
+        }
+        .btn-cta {
+            display: inline-block;
+            background-color: #FF007F;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-cta:hover {
+            background-color: #E0006C;
+            transform: translateY(-2px);
+        }
+
+        /* TIPOGRAFÍAS DE IDENTIDAD UNIVERSITARIA */
+        h1, h2, h3, h4 {
+            font-family: 'Sansita', serif;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        /* CONTENEDORES COMUNES */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .main-content {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 5%;
+        }
+        .section-title {
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 35px;
+            font-weight: 700;
+            border-left: 4px solid #0056FF;
+            padding-left: 12px;
+        }
+        
+        /* CARDS GRID (INICIO) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .course-card {
+            background-color: #161B22;
+            border: 1px solid #21262D;
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: #30363D;
+        }
+        .card-image-placeholder {
+            width: 100%;
+            height: 140px;
+            background-color: #21262D;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+        .img-edicion { background-image: url('https://images.unsplash.com/photo-1622737133809-d95047b9e673?auto=format&fit=crop&q=80&w=400'); }
+        .img-sonoro { background-image: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&q=80&w=400'); }
+        .img-guion { background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=400'); }
+        .img-set { background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=400'); }
+        
+        .course-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .course-card p {
+            color: #8B949E;
+            font-size: 13px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .progress-container {
+            width: 100%;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background-color: #21262D;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #0056FF;
+            border-radius: 5px;
+        }
+
+        /* CONTENEDORES DE INTRODUCCIÓN */
+        .intro-box {
+            background-color: #161B22;
+            border: 1px solid #0056FF;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .intro-box h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #FF007F;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .highlight-text {
+            color: #FF007F;
+            font-weight: bold;
+        }
+
+        /* SECCIONES ESPECÍFICAS DE CAPACITACIÓN & GUION */
+        .container h2 {
+            font-size: 1.8rem;
+            color: #0056FF;
+            margin-top: 40px;
+            border-left: 5px solid #FF007F;
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        .container h3 {
+            font-size: 1.3rem;
+            color: #EFFEFF;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            padding-left: 25px;
+            margin-bottom: 25px;
+        }
+        li {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        strong {
+            color: #FFFFFF;
+        }
+
+        /* INTEGRADOR CARD INSTAGRAM (LLAMADOS AL SET) */
+        .instagram-card {
+            background-color: #161B22;
+            border: 1px solid #21262D;
+            border-radius: 8px;
+            max-width: 450px;
+            margin: 25px auto;
+            overflow: hidden;
+        }
+        .instagram-card-content {
+            padding: 20px;
+        }
+        .instagram-button {
+            display: block;
+            text-align: center;
+            background-color: #FF007F;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* TABLAS COMPARATIVAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: #161B22;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #21262D;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #0056FF;
+            color: #FFFFFF;
+            font-family: 'Sansita', serif;
+            font-size: 16px;
+        }
+        tr:nth-child(even) {
+            background-color: #0D1117;
+        }
+        tr:hover {
+            background-color: #21262D;
+        }
+
+        /* GRID PARA STUDIO PITCH DECK */
+        .pitch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .pitch-card {
+            background-color: #161B22;
+            border: 1px solid #21262D;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .card-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #000000;
+        }
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+        .pitch-card-content {
+            padding: 25px;
+        }
+        .badge {
+            background-color: #21262D;
+            color: #FF007F;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid #FF007F;
+        }
+        .formula-box {
+            background-color: #0D1117;
+            border-left: 3px solid #FFD60A;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 15px;
+        }
+
+        /* CONTENEDORES DE IFRAMES DE YOUTUBE RESPONSIVOS */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background-color: #000000;
+            border: 2px solid #0056FF;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .video-link {
+            color: #FF007F;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed #FF007F;
+            transition: color 0.3s ease;
+        }
+        .video-link:hover {
+            color: #FFFFFF;
+            border-bottom: 1px dashed #FFFFFF;
+        }
+
+        /* ASISTENTE DE IA FLOTANTE */
+        .ai-assistant-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .ai-chat-bubble {
+            background-color: #FFFFFF;
+            color: #0D1117;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            border-bottom-right-radius: 1px;
+            position: relative;
+        }
+        .ai-chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: -8px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 8px 0 0 8px;
+            border-color: transparent transparent transparent #FFFFFF;
+        }
+        .ai-color-tag {
+            background-color: #FF007F;
+            color: #FFFFFF;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            display: block;
+            margin-bottom: 4px;
+            width: max-content;
+        }
+        .ai-toggle-btn {
+            width: 50px;
+            height: 50px;
+            background-color: #FF007F;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .ai-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+        .ai-toggle-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #FFFFFF;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .hero h2 {
+                font-size: 34px;
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 4%;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav ul li a {
+                font-size: 12px;
+            }
+            .hero {
+                padding: 60px 4% 50px 4%;
+            }
+            .hero h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .pitch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN GLOBAL -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>UCV</h1>
+                    <p>Plataforma Web UCV</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="switchTab('tab-inicio')" id="nav-inicio" class="active">Inicio</a></li>
+                    <li><a onclick="switchTab('tab-capacitacion')" id="nav-capacitacion">Capacitación</a></li>
+                    <li><a onclick="switchTab('tab-studio')" id="nav-studio">Studio</a></li>
+                    <li><a onclick="switchTab('tab-guion')" id="nav-guion">Guion</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PESTAÑA: INICIO -->
+    <div id="tab-inicio" class="tab-content active-tab">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Impulsa tu carrera audiovisual <span class="highlight">haciendo</span></h2>
+                <a onclick="switchTab('tab-capacitacion')" class="btn-cta">Comienza Ahora</a>
+            </div>
+        </section>
+        <main class="main-content">
+            <h2 class="section-title">Contenidos Destacados</h2>
+            <div class="cards-grid">
+                <div class="course-card">
+                    <div>
+                        <div class="card-image-placeholder img-edicion"></div>
+                        <h3>Edición de Vídeo</h3>
+                        <p>Vamos a explorar la importancia del montaje y colorización profesional.</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 35%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div>
+                        <div class="card-image-placeholder img-sonoro"></div>
+                        <h3>Diseño Sonoro</h3>
+                        <p>Los estudiantes olvidan cómo funciona el diseño sonoro, por eso, te damos un kit de supervivencia.</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" style="cursor: pointer;" onclick="switchTab('tab-guion')">
+                    <div>
+                        <div class="card-image-placeholder img-guion"></div>
+                        <h3>Guion</h3>
+                        <p>Vamos a explorar las herramientas narrativas y técnicas de un guionista profesional.</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div>
+                        <div class="card-image-placeholder img-set"></div>
+                        <h3>Dinámicas en el Set</h3>
+                        <p>Te daremos las mejores herramientas para evitar una mala experiencia en el rodaje.</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PESTAÑA: CAPACITACIÓN -->
+    <div id="tab-capacitacion" class="tab-content">
+        <div class="container">
+            <div class="intro-box">
+                <h1>🎬 CAPACITACIÓN - GESTIÓN DEL TALENTO</h1>
+                <p>¡Bienvenido al módulo de capacitación de <span class="highlight-text">THE UCV TECH</span>! Aquí aprenderás que en el mundo audiovisual se trabaja bajo la premisa de <strong>"APRENDE HACIENDO"</strong>.</p>
+            </div>
+            
+            <h2>1. Armando tu Crew: Reclutamiento y Selección 🔍</h2>
+            <p>Para que un proyecto audiovisual tenga éxito, es necesario tener una estructura por departamentos adecuada dentro de un set de rodaje.</p>
+            
+            <ul>
+                <li>
+                    <strong>¿Qué es el reclutamiento?</strong> Es el conjunto de técnicas diseñadas para atraer candidatos calificados. Se divide en fuentes de reclutamiento Interno y Externo.
+                </li>
+                <li>
+                    <strong>La Selección:</strong> Funciona como un filtro para registrar la entrada al personal que desea formar parte del equipo.
+                </li>
+            </ul>
+
+            <h3 style="color: #FF007F;">📹 Material Audiovisual Relacionado</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/McfHjXfl4kA" title="Fuentes de Reclutamiento" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <h2>2. Eres Talento, No un "Recurso" 🧠</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa Histórica</th>
+                        <th>Visión del Trabajador</th>
+                        <th>Misión Organizacional</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Relaciones Industriales</strong></td>
+                        <td>Mano de obra, pieza productiva.</td>
+                        <td>Vigilar, coaccionar y sancionar.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recursos Humanos</strong></td>
+                        <td>Recurso administrado de forma controlada.</td>
+                        <td>Atraer y mantener a los trabajadores.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Talento Humano</strong></td>
+                        <td>Socio estratégico indispensable.</td>
+                        <td>Crear la mejor calidad de vida laboral.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #FF007F;">📹 El equipo humano en una producción</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/QEyuxWePzcw" title="Equipo Humano Cine" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a onclick="switchTab('tab-inicio')" class="btn-cta">REGRESAR AL INICIO</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA: STUDIO -->
+    <div id="tab-studio" class="tab-content">
+        <div class="container">
+            <div class="intro-box">
+                <h1>🎬 STUDIOS AUDIOVISUAL</h1>
+                <p>Aprenderás las diversas estrategias para tocar puertas y vender tus ideas en el mercado laboral.</p>
+            </div>
+
+            <h2>1. ¿Qué es un pitch?</h2>
+            <p>Un pitch es una presentación breve y estratégica en la que se expone una idea para convencer a inversionistas, marcas o canales.</p>
+
+            <div class="pitch-grid">
+                <div class="pitch-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=800" alt="Elevator Pitch">
+                    </div>
+                    <div class="pitch-card-content">
+                        <h2>⏱️ Elevator Pitch</h2>
+                        <span class="badge">Duración: 30 seg a 2 min</span>
+                        <p>Presentación estratégica ultracorta. Va directo al grano: problema, solución y propuesta de alto impacto.</p>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/2b3xG_YjgvI" title="Elevator Pitch" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pitch-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=800" alt="Pitch Deck">
+                    </div>
+                    <div class="pitch-card-content">
+                        <h2>📊 Pitch Deck</h2>
+                        <span class="badge">Duración: 5 a 12 min</span>
+                        <p>Presentación formal con diapositivas visuales. Desglosa presupuestos, viabilidad y el plan de rodaje.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a onclick="switchTab('tab-inicio')" class="btn-cta">REGRESAR AL INICIO</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PESTAÑA: GUION -->
+    <div id="tab-guion" class="tab-content">
+        <div class="container">
+            <div class="intro-box">
+                <h1>🎬 GUION AUDIOVISUAL</h1>
+                <p>Estructuras fundamentales para plasmar tus historias bajo estándares internacionales.</p>
+            </div>
+
+            <h2>1. Escritura de Guion Técnico</h2>
+            <p>Un guion es un <strong>mapa técnico y visual</strong>. Si algo no se puede ver ni escuchar en la pantalla, no se escribe.</p>
+
+            <ol>
+                <li><strong>Encabezado de Escena:</strong> INT/EXT. LOCACIÓN - DÍA/NOCHE.</li>
+                <li><strong>Acción:</strong> Escrito estrictamente en tiempo presente.</li>
+                <li><strong>Diálogo:</strong> Bloque centrado con el nombre del personaje arriba.</li>
+            </ol>
+
+            <h3 style="color: #0056FF;">💡 Video-Clase: Formato Estándar</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/c_VUane0ICE" title="Formato Guion" allowfullscreen></iframe>
+            </div>
+
+            <div style="background-color: #161B22; border: 1px solid #FF007F; padding: 25px; border-radius: 8px; text-align: center; margin-top:30px;">
+                <h4>📚 Material Real: Obsession (2026)</h4>
+                <p style="font-size:14px; margin-bottom:15px;">Estudia el formato técnico real de un guion cinematográfico estadounidense:</p>
+                <a href="https://assets.scriptslug.com/live/pdf/scripts/obsession-2026.pdf?v=1779308199" target="_blank" class="btn-cta">📥 Descargar Guion (PDF)</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a onclick="switchTab('tab-inicio')" class="btn-cta">REGRESAR AL INICIO</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WIDGET FLOTANTE DE IA -->
+    <div class="ai-assistant-widget">
+        <div class="ai-chat-bubble">
+            <span class="ai-color-tag">Rosa Neón: #FF007F</span>
+            Hola, ¿Cómo puedo ayudarte hoy?
+        </div>
+        <div class="ai-toggle-btn">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- LOGICA SCRIPT INTERNA DE NAVEGACIÓN -->
+    <script>
+        function switchTab(tabId) {
+            // Ocultar todos los contenidos de las pestañas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active-tab');
+            });
+
+            // Remover estado activo de los botones de navegación
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Mostrar la pestaña seleccionada
+            document.getElementById(tabId).classList.add('active-tab');
+
+            // Mapear id de pestaña con id de botón de navegación para encender el marcador azul
+            let navId = "nav-inicio";
+            if(tabId === "tab-capacitacion") navId = "nav-capacitacion";
+            if(tabId === "tab-studio") navId = "nav-studio";
+            if(tabId === "tab-guion") navId = "nav-guion";
+            
+            document.getElementById(navId).classList.add('active');
+
+            // Scroll automático hacia la parte superior al cambiar de pestaña
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
